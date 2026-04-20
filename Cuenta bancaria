@@ -1,0 +1,36 @@
+export class CuentaBancaria {
+  numeroCuenta: string;
+  titular: string;
+  saldo: number;
+  estado: string;
+
+  constructor(numeroCuenta: string, titular: string) {
+    this.numeroCuenta = numeroCuenta;
+    this.titular = titular;
+    this.saldo = 0;
+    this.estado = 'Activa';
+  }
+
+  // Única responsabilidad: gestión de datos y estado de la cuenta
+  depositar(monto: number): void {
+    if (monto > 0 && this.estado === 'Activa') {
+      this.saldo += monto;
+    }
+  }
+
+  retirar(monto: number): void {
+    if (monto > 0 && monto <= this.saldo && this.estado === 'Activa') {
+      this.saldo -= monto;
+    }
+  }
+
+  consultarSaldo(): number {
+    return this.saldo;
+  }
+
+  desactivarCuenta(): void {
+    if (this.estado === 'Activa') {
+      this.estado = 'Inactiva';
+    }
+  }
+}
